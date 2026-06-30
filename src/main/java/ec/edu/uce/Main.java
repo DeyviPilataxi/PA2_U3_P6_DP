@@ -23,16 +23,19 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        // private FacturaService facturaService;
-        private MailService mailService;
+        private FacturaService facturaService;
+        // private MailService mailService;
 
-        @Inject
-        private ReporteService reporteService;
+        // @Inject
+        // private ReporteService reporteService;
 
         @Override
         public int run(String... args) {
 
             System.out.println("Test");
+            String nombreHilo = Thread.currentThread().getName();
+            System.out.println("nombre del hilo MAIN" + nombreHilo);
+            System.out.println("ID:" + Thread.currentThread().threadId());
 
             /*
              * Factura f = new Factura();
@@ -49,27 +52,37 @@ public class Main {
              * 
              */
 
-            Mail m = new Mail();
-            m.setDestinatario("Joel");
-            m.setAsunto("rectificacion");
-            m.setContenido("pido rectificacion");
-            m.setFecha(LocalDate.of(2026, 03, 20));
+            /*
+             * Mail m = new Mail();
+             * m.setDestinatario("Joel");
+             * m.setAsunto("rectificacion");
+             * m.setContenido("pido rectificacion");
+             * m.setFecha(LocalDate.of(2026, 03, 20));
+             * 
+             * this.mailService.guardar(m);
+             * 
+             * Mail mail = this.mailService.buscarPorId(1);
+             * System.out.println(m.getDestinatario());
+             * 
+             * Reporte r = new Reporte();
+             * r.setNombre("nombre de reporte");
+             * r.setReportType("Pdf");
+             * r.setStatus("COMPLETED");
+             * r.setFecha(LocalDate.of(2025, 02, 24));
+             * 
+             * this.reporteService.guardar(r);
+             * 
+             * Reporte reporte = this.reporteService.buscarPorId(1);
+             * System.out.println(r.getNombre());
+             * 
+             */
 
-            this.mailService.guardar(m);
+            Factura f1 = new Factura();
+            f1.setFecha(LocalDate.of(2025, 11, 12));
+            f1.setNumero("12345");
+            f1.setRuc("893813991");
 
-            Mail mail = this.mailService.buscarPorId(1);
-            System.out.println(m.getDestinatario());
-
-            Reporte r = new Reporte();
-            r.setNombre("nombre de reporte");
-            r.setReportType("Pdf");
-            r.setStatus("COMPLETED");
-            r.setFecha(LocalDate.of(2025, 02, 24));
-
-            this.reporteService.guardar(r);
-
-            Reporte reporte = this.reporteService.buscarPorId(1);
-            System.out.println(r.getNombre());
+            this.facturaService.guardar(f1);
 
             return 0;
         }
