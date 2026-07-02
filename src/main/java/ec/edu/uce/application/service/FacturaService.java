@@ -24,7 +24,12 @@ public class FacturaService {
     @Inject
     private MailService mailService;
 
+    @MedirTiempo
     public void guardar(Factura factura) {
+
+        String nombreHilo = Thread.currentThread().getName();
+        System.out.println("nombre del hilo factura service" + nombreHilo);
+        System.out.println("ID:" + Thread.currentThread().threadId());
 
         this.facturaRepository.persist(factura);
 

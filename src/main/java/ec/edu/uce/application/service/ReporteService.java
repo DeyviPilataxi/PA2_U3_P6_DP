@@ -2,6 +2,7 @@ package ec.edu.uce.application.service;
 
 import ec.edu.uce.domain.model.Reporte;
 import ec.edu.uce.infraestructure.repository.ReporteRepositoryImpl;
+import ec.edu.uce.interceptores.MedirTiempo;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
@@ -13,6 +14,7 @@ public class ReporteService {
     @Inject
     private ReporteRepositoryImpl reporteRepositoryImpl;
 
+    @MedirTiempo
     public void guardar(Reporte reporte) {
 
         String nombreHilo = Thread.currentThread().getName();

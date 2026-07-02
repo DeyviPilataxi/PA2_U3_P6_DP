@@ -15,7 +15,7 @@ public class MedirTiempoInterceptor {
         String nombreMetodo = context.getMethod().getName();
 
         long inicio = System.currentTimeMillis();
-        System.out.println("iniciando metodo" + nombreMetodo);
+        System.out.println("iniciando metodo  " + nombreMetodo);
 
         Object resultado = context.proceed();
 
@@ -23,7 +23,8 @@ public class MedirTiempoInterceptor {
 
         long tiempoTranscurrido = fin - inicio;
 
-        System.out.println("tienpo transcurrido :" + tiempoTranscurrido + "ms" + "nombre" + nombreMetodo);
+        System.out
+                .println("tienpo transcurrido :" + tiempoTranscurrido + " ms" + " Nombre del metodo: " + nombreMetodo);
 
         return resultado;
     }

@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 
 import ec.edu.uce.application.service.FacturaService;
+import ec.edu.uce.application.service.FacturaServiceParalelo;
 import ec.edu.uce.application.service.MailService;
 import ec.edu.uce.application.service.PedidoService;
 import ec.edu.uce.application.service.ReporteService;
@@ -25,22 +26,23 @@ public class Main {
 
     public static class App implements QuarkusApplication {
 
-        // @Inject
+        @Inject
+        private FacturaServiceParalelo facturaServiceParalelo;
+
         // private FacturaService facturaService;
         // private MailService mailService;
 
         // @Inject
         // private ReporteService reporteService;
 
-        @Inject
-        private PedidoService pedidoService;
+        // @Inject
+        // private PedidoService pedidoService;
 
         @Override
         public int run(String... args) {
 
-            System.out.println("inicio proceso pedido");
             String nombreHilo = Thread.currentThread().getName();
-            System.out.println("nombre del hilo MAIN" + nombreHilo);
+            System.out.println("nombre del hilo MAIN " + nombreHilo);
             System.out.println("ID:" + Thread.currentThread().threadId());
 
             /*
@@ -83,29 +85,28 @@ public class Main {
              * 
              */
 
+            Factura f1 = new Factura();
+            f1.setFecha(LocalDate.of(2025, 11, 12));
+            f1.setNumero("12345");
+            f1.setRuc("893813991");
+
+            this.facturaServiceParalelo.guardar(f1);
+
             /*
-             * Factura f1 = new Factura();
-             * f1.setFecha(LocalDate.of(2025, 11, 12));
-             * f1.setNumero("12345");
-             * f1.setRuc("893813991");
+             * Pedido pedido = new Pedido();
              * 
-             * this.facturaService.guardar(f1);
+             * pedido.setCliente("Johanna Sinche");
+             * pedido.setProducto("Computadora portátil");
+             * pedido.setCantidad(2);
+             * pedido.setPrecioUnitario(
+             * new BigDecimal("750.50"));
+             * pedido.setFecha(
+             * LocalDate.of(2026, 7, 1));
              * 
+             * this.pedidoService.guardar(pedido);
+             * 
+             * System.out.println("FIN DEL PROCESO DEL PEDIDO");
              */
-
-            Pedido pedido = new Pedido();
-
-            pedido.setCliente("Johanna Sinche");
-            pedido.setProducto("Computadora portátil");
-            pedido.setCantidad(2);
-            pedido.setPrecioUnitario(
-                    new BigDecimal("750.50"));
-            pedido.setFecha(
-                    LocalDate.of(2026, 7, 1));
-
-            this.pedidoService.guardar(pedido);
-
-            System.out.println("FIN DEL PROCESO DEL PEDIDO");
 
             return 0;
         }
