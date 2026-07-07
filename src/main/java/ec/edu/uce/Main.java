@@ -2,8 +2,10 @@ package ec.edu.uce;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.concurrent.ExecutionException;
 
 import ec.edu.uce.application.service.FacturaService;
+import ec.edu.uce.application.service.FacturaServiceCompletableFuture;
 import ec.edu.uce.application.service.FacturaServiceParalelo;
 import ec.edu.uce.application.service.MailService;
 import ec.edu.uce.application.service.PedidoService;
@@ -27,7 +29,8 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        private FacturaServiceParalelo facturaServiceParalelo;
+        private FacturaServiceCompletableFuture facturaServiceCompletableFuture;
+        // private FacturaServiceParalelo facturaServiceParalelo;
 
         // private FacturaService facturaService;
         // private MailService mailService;
@@ -39,7 +42,7 @@ public class Main {
         // private PedidoService pedidoService;
 
         @Override
-        public int run(String... args) {
+        public int run(String... args) throws Exception {
 
             String nombreHilo = Thread.currentThread().getName();
             System.out.println("nombre del hilo MAIN " + nombreHilo);
@@ -90,7 +93,7 @@ public class Main {
             f1.setNumero("12345");
             f1.setRuc("893813991");
 
-            this.facturaServiceParalelo.guardar(f1);
+            this.facturaServiceCompletableFuture.guardar(f1);
 
             /*
              * Pedido pedido = new Pedido();
