@@ -4,12 +4,14 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.concurrent.ExecutionException;
 
+import ec.edu.uce.application.service.EstudianteService;
 import ec.edu.uce.application.service.FacturaService;
 import ec.edu.uce.application.service.FacturaServiceCompletableFuture;
 import ec.edu.uce.application.service.FacturaServiceParalelo;
 import ec.edu.uce.application.service.MailService;
 import ec.edu.uce.application.service.PedidoService;
 import ec.edu.uce.application.service.ReporteService;
+import ec.edu.uce.domain.model.Estudiante;
 import ec.edu.uce.domain.model.Factura;
 import ec.edu.uce.domain.model.Mail;
 import ec.edu.uce.domain.model.Pedido;
@@ -28,8 +30,8 @@ public class Main {
 
     public static class App implements QuarkusApplication {
 
-        @Inject
-        private FacturaServiceCompletableFuture facturaServiceCompletableFuture;
+        // @Inject
+        // private FacturaServiceCompletableFuture facturaServiceCompletableFuture;
         // private FacturaServiceParalelo facturaServiceParalelo;
 
         // private FacturaService facturaService;
@@ -40,6 +42,9 @@ public class Main {
 
         // @Inject
         // private PedidoService pedidoService;
+
+        @Inject
+        private EstudianteService estudianteService;
 
         @Override
         public int run(String... args) throws Exception {
@@ -88,13 +93,15 @@ public class Main {
              * 
              */
 
-            Factura f1 = new Factura();
-            f1.setFecha(LocalDate.of(2025, 11, 12));
-            f1.setNumero("12345");
-            f1.setRuc("893813991");
-
-            this.facturaServiceCompletableFuture.guardar(f1);
-
+            /*
+             * Factura f1 = new Factura();
+             * f1.setFecha(LocalDate.of(2025, 11, 12));
+             * f1.setNumero("12345");
+             * f1.setRuc("893813991");
+             * 
+             * this.facturaServiceCompletableFuture.guardar(f1);
+             * 
+             */
             /*
              * Pedido pedido = new Pedido();
              * 
@@ -110,6 +117,28 @@ public class Main {
              * 
              * System.out.println("FIN DEL PROCESO DEL PEDIDO");
              */
+
+            Estudiante estudiante = new Estudiante();
+
+            estudiante.setCedula("1723456789");
+            estudiante.setNombre("Deyvi");
+            estudiante.setApellido("Pilataxi");
+            estudiante.setEdad(24);
+
+            // this.estudianteService.crear(estudiante);
+
+            System.out.println("FIN DEL PROCESO");
+
+            estudiante.setId(2);
+            estudiante.setEdad(25);
+
+            this.estudianteService.actualizar(estudiante);
+
+            System.out.println("ELIMINANDO ESTUDIANTE...");
+
+            this.estudianteService.eliminar(1);
+
+            System.out.println("ESTUDIANTE ELIMINADO");
 
             return 0;
         }
