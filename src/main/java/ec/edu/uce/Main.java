@@ -12,11 +12,13 @@ import ec.edu.uce.application.service.FacturaServiceCompletableFuture;
 import ec.edu.uce.application.service.FacturaServiceParalelo;
 import ec.edu.uce.application.service.MailService;
 import ec.edu.uce.application.service.PedidoService;
+import ec.edu.uce.application.service.ProductoService;
 import ec.edu.uce.application.service.ReporteService;
 import ec.edu.uce.domain.model.Estudiante;
 import ec.edu.uce.domain.model.Factura;
 import ec.edu.uce.domain.model.Mail;
 import ec.edu.uce.domain.model.Pedido;
+import ec.edu.uce.domain.model.Producto;
 import ec.edu.uce.domain.model.Reporte;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
@@ -40,7 +42,8 @@ public class Main {
         // private MailService mailService;
 
         @Inject
-        private ReporteService reporteService;
+        private ProductoService productoService;
+        // private ReporteService reporteService;
 
         // @Inject
         // private PedidoService pedidoService;
@@ -160,17 +163,32 @@ public class Main {
              * 
              */
 
-            List<Reporte> lista = new ArrayList<>();
+            /*
+             * List<Reporte> lista = new ArrayList<>();
+             * 
+             * for (int i = 0; i < 10; i++) {
+             * Reporte r1 = new Reporte();
+             * r1.setNombre("juan" + i);
+             * r1.setStatus("Texto prueba" + i);
+             * lista.add(r1);
+             * 
+             * }
+             * 
+             * this.reporteService.guardarListaReporte(lista);
+             * 
+             */
+            List<Producto> producto = new ArrayList<>();
+            for (int i = 0; i < 500; i++) {
 
-            for (int i = 0; i < 10; i++) {
-                Reporte r1 = new Reporte();
-                r1.setNombre("juan" + i);
-                r1.setStatus("Texto prueba" + i);
-                lista.add(r1);
+                Producto p1 = new Producto();
+                p1.setNombre("Coca cola" + i);
+                p1.setPrecio(1.75);
+                p1.setStock(10);
+                p1.setFechaIngreso(LocalDate.of(2012, 06, 01));
+                producto.add(p1);
 
             }
-
-            this.reporteService.guardarListaReporte(lista);
+            this.productoService.guardarListaProducto(producto);
 
             return 0;
         }
