@@ -8,8 +8,8 @@ import java.lang.annotation.Target;
 import jakarta.interceptor.InterceptorBinding;
 
 @InterceptorBinding
-@Retention(RetentionPolicy.RUNTIME)
 @Target({ ElementType.METHOD, ElementType.TYPE })
-public @interface MedirTiempo {
+@Retention(RetentionPolicy.RUNTIME)
+public @interface AuditoriaInter {
 
 }

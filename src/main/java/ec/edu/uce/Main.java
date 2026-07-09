@@ -118,27 +118,42 @@ public class Main {
              * System.out.println("FIN DEL PROCESO DEL PEDIDO");
              */
 
+            /*
+             * Estudiante estudiante = new Estudiante();
+             * 
+             * estudiante.setCedula("1723456789");
+             * estudiante.setNombre("Deyvi");
+             * estudiante.setApellido("Pilataxi");
+             * estudiante.setEdad(24);
+             * 
+             * this.estudianteService.crear(estudiante);
+             * 
+             */
+
             Estudiante estudiante = new Estudiante();
 
-            estudiante.setCedula("1723456789");
-            estudiante.setNombre("Deyvi");
-            estudiante.setApellido("Pilataxi");
-            estudiante.setEdad(24);
+            this.estudianteService.crear(estudiante);
 
-            // this.estudianteService.crear(estudiante);
-
-            System.out.println("FIN DEL PROCESO");
-
-            estudiante.setId(2);
-            estudiante.setEdad(25);
+            estudiante.setId(3);
+            estudiante.setEdad(26);
 
             this.estudianteService.actualizar(estudiante);
-
-            System.out.println("ELIMINANDO ESTUDIANTE...");
-
-            this.estudianteService.eliminar(1);
-
-            System.out.println("ESTUDIANTE ELIMINADO");
+            /*
+             * System.out.println("FIN DEL PROCESO");
+             * 
+             * System.out.println("actualizar estudiante");
+             * estudiante.setId(3);
+             * estudiante.setEdad(26);
+             * 
+             * this.estudianteService.actualizar(estudiante);
+             * 
+             * System.out.println("ELIMINANDO ESTUDIANTE...");
+             * 
+             * this.estudianteService.eliminar(2);
+             * 
+             * System.out.println("ESTUDIANTE ELIMINADO");
+             * 
+             */
 
             return 0;
         }

@@ -2,7 +2,7 @@ package ec.edu.uce.application.service;
 
 import ec.edu.uce.domain.model.Comprobante;
 import ec.edu.uce.infraestructure.repository.ComprobanteRepositoryImpl;
-import ec.edu.uce.interceptores.MedirTiempo;
+//import ec.edu.uce.interceptores.MedirTiempo;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
@@ -13,7 +13,7 @@ public class ComprobanteService {
     @Inject
     ComprobanteRepositoryImpl comprobanteRepository;
 
-    @MedirTiempo
+    // @MedirTiempo
     @Transactional
     public void guardar(Comprobante comprobante) {
 

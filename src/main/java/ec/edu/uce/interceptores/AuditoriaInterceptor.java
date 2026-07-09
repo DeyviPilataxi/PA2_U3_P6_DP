@@ -10,9 +10,10 @@ import jakarta.interceptor.AroundInvoke;
 import jakarta.interceptor.Interceptor;
 import jakarta.interceptor.InvocationContext;
 
-@MedirTiempo
 @Interceptor
-public class MedirTiempoAuditoriaInterceptor {
+// @Auditoria
+@AuditoriaInter
+public class AuditoriaInterceptor {
 
     @Inject
     private AuditoriaService auditoriaService;
@@ -46,4 +47,7 @@ public class MedirTiempoAuditoriaInterceptor {
 
         return resultado;
     }
+
+    // cada vez que se guarde un estudiante se va a llamar un interceptor
+    // archivo Inteceptor
 }
