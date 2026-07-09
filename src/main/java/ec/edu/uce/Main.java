@@ -2,6 +2,8 @@ package ec.edu.uce;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.ExecutionException;
 
 import ec.edu.uce.application.service.EstudianteService;
@@ -37,14 +39,15 @@ public class Main {
         // private FacturaService facturaService;
         // private MailService mailService;
 
-        // @Inject
-        // private ReporteService reporteService;
+        @Inject
+        private ReporteService reporteService;
 
         // @Inject
         // private PedidoService pedidoService;
 
-        @Inject
-        private EstudianteService estudianteService;
+        // @Inject
+
+        // private EstudianteService estudianteService;
 
         @Override
         public int run(String... args) throws Exception {
@@ -130,14 +133,16 @@ public class Main {
              * 
              */
 
-            Estudiante estudiante = new Estudiante();
-
-            this.estudianteService.crear(estudiante);
-
-            estudiante.setId(3);
-            estudiante.setEdad(26);
-
-            this.estudianteService.actualizar(estudiante);
+            /*
+             * Estudiante estudiante = new Estudiante();
+             * 
+             * this.estudianteService.crear(estudiante);
+             * 
+             * estudiante.setId(3);
+             * estudiante.setEdad(26);
+             * 
+             * this.estudianteService.actualizar(estudiante);
+             */
             /*
              * System.out.println("FIN DEL PROCESO");
              * 
@@ -154,6 +159,18 @@ public class Main {
              * System.out.println("ESTUDIANTE ELIMINADO");
              * 
              */
+
+            List<Reporte> lista = new ArrayList<>();
+
+            for (int i = 0; i < 10; i++) {
+                Reporte r1 = new Reporte();
+                r1.setNombre("juan" + i);
+                r1.setStatus("Texto prueba" + i);
+                lista.add(r1);
+
+            }
+
+            this.reporteService.guardarListaReporte(lista);
 
             return 0;
         }
