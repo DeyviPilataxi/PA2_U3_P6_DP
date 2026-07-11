@@ -22,12 +22,12 @@ public class AuditoriaInterceptor {
     public Object ejecutar(InvocationContext context) throws Exception {
 
         String nombreMetodo = context.getMethod().getName();
-        String argumentos = Arrays.toString(context.getParameters());
+        // String argumentos = Arrays.toString(context.getParameters());
 
         long inicio = System.currentTimeMillis();
 
         System.out.println("Iniciando método: " + nombreMetodo);
-        System.out.println("Argumentos: " + argumentos);
+        // System.out.println("Argumentos: " + argumentos);
 
         Object resultado = context.proceed();
 
@@ -39,7 +39,7 @@ public class AuditoriaInterceptor {
 
         Auditoria auditoria = new Auditoria();
         auditoria.setNombreMetodo(nombreMetodo);
-        auditoria.setArgumentos(argumentos);
+        // auditoria.setArgumentos(argumentos);
         auditoria.setFechaHoraEjecucion(LocalDateTime.now());
         auditoria.setTiempoEjecucionMs(tiempo);
 
