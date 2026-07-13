@@ -4,6 +4,7 @@ import java.util.List;
 
 import ec.edu.uce.domain.model.Producto;
 import ec.edu.uce.domain.model.Reporte;
+import ec.edu.uce.interceptores.AuditoriaInter;
 import ec.edu.uce.interceptores.MedirTiempo;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.transaction.Transactional;
@@ -28,12 +29,22 @@ public class ProductoService {
          */
     }
 
-    @MedirTiempo
+    // @MedirTiempo
+    @AuditoriaInter
     public void guardarListaProducto(List<Producto> lista) {
-        for (Producto p : lista) {
-            this.guardar(p);
+        // for (Producto p : lista) {
+        // this.guardar(p);
 
-        }
+        // }
+
+    }
+
+    @AuditoriaInter
+    public void guardarListaProductoParalelo(List<Producto> lista) {
+        lista.parallelStream().forEach(pro -> {
+
+            this.guardar(pro);
+        });
 
     }
 
